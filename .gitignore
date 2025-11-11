@@ -4,3 +4,4 @@ venv
 __pycache__
 allure-results
 allure-reports
+allure-report

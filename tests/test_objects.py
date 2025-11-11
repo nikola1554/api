@@ -3,8 +3,11 @@ from endpoints.delete_object import DeleteObject
 from endpoints.get_object import GetObject
 from endpoints.update_object import UpdateObject
 import allure
+import pytest
 
 @allure.feature('Create')
+@allure.story('Create post')
+@pytest.mark.regression
 def test_create_object():
     new_object_endpoint = CreateObject()
     payload = {
@@ -21,6 +24,8 @@ def test_create_object():
     new_object_endpoint.check_name(payload['name'])
 
 @allure.feature('Get')
+@allure.story('Get post')
+@pytest.mark.regression
 def test_get_object(obj_id):
     get_obj_endpoint = GetObject()
     get_obj_endpoint.get_by_id(obj_id)
@@ -28,6 +33,8 @@ def test_get_object(obj_id):
     get_obj_endpoint.check_response_id(obj_id)
 
 @allure.feature('Update')
+@allure.story('Update post')
+@pytest.mark.regression
 def test_update_object(obj_id):
     update_obj_endpoint = UpdateObject()
     payload = {
@@ -44,6 +51,8 @@ def test_update_object(obj_id):
     update_obj_endpoint.check_response_name(payload['name'])
 
 @allure.feature('Delete')
+@allure.story('Delete post')
+@pytest.mark.regression
 def test_delete_object(obj_id):
     delete_obj_endpoint = DeleteObject()
     delete_obj_endpoint.delete_by_id(obj_id)
